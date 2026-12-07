@@ -4,9 +4,8 @@
 *.html linguist-language=HTML
 *.css linguist-language=CSS
 *.js linguist-language=JavaScript
-*.sql linguist-language=SQL
-*.xml linguist-language=XML
-
+*.sql linguist-language=SQL linguist-detectable=true
+*.xml linguist-language=XML linguist-detectable=true
 # Treat static HTML files as regular HTML, not Spring Boot templates
 src/main/resources/static/*.html linguist-language=HTML
 
