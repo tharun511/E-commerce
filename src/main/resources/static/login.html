@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Cold Pressed Oil</title>
+<style>
+  :root { --brown: #4a2c1d; --cream: #fdf6ec; --pink: #e8a0a0; --gold: #c98a3e; --text: #3a2b22; --border: #e7dbc9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: var(--cream); color: var(--text); }
+  a { text-decoration: none; color: inherit; }
+
+  header { background: var(--brown); color: white; text-align: center; padding: 18px; }
+  .logo { font-size: 26px; font-weight: bold; }
+  .logo span { color: var(--pink); }
+
+  .auth-wrap {
+    max-width: 420px; margin: 60px auto; background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 40px;
+  }
+  h1 { color: var(--brown); margin-bottom: 24px; font-size: 26px; text-align: center; }
+  label { display: block; font-size: 14px; font-weight: bold; margin: 14px 0 6px; }
+  input {
+    width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit;
+  }
+  .btn {
+    width: 100%; background: var(--brown); color: white; border: none; padding: 14px;
+    border-radius: 30px; font-size: 16px; cursor: pointer; margin-top: 22px; font-family: inherit;
+  }
+  .btn:hover { background: #3a2114; }
+  .alert { display: none; margin-top: 16px; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
+  .alert-error { background: #fbe4e4; color: #a12f2f; display: block; }
+  .switch-link { text-align: center; margin-top: 18px; font-size: 14px; }
+  .switch-link a { color: var(--gold); font-weight: bold; }
+  .hint { text-align: center; font-size: 12px; color: #999; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header><a href="index.html" class="logo">Cold Pressed<span> Oil</span></a></header>
+
+<div class="auth-wrap">
+  <h1>Welcome Back</h1>
+  <form id="login-form">
+    <label for="email">Email</label>
+    <input type="email" id="email" required placeholder="you@example.com">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required placeholder="••••••••">
+
+    <button type="submit" class="btn">Log In</button>
+    <div class="alert" id="auth-msg"></div>
+  </form>
+  <p class="switch-link">New here? <a href="register.html">Create an account</a></p>
+  <p class="hint">Admin demo login: admin@oil.com / Admin@123</p>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

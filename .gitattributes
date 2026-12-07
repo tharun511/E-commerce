@@ -1,0 +1,14 @@
+# Language detection overrides
+*.java linguist-language=Java
+*.jsp linguist-language=Java
+*.html linguist-language=HTML
+*.css linguist-language=CSS
+*.js linguist-language=JavaScript
+*.sql linguist-language=SQL
+*.xml linguist-language=XML
+
+# Treat static HTML files as regular HTML, not Spring Boot templates
+src/main/resources/static/*.html linguist-language=HTML
+
+# Treat this repo as Java + multiple languages
+*.md linguist-documentation

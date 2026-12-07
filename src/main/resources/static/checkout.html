@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Cold Pressed Oil</title>
+<style>
+  :root { --brown: #4a2c1d; --cream: #fdf6ec; --pink: #e8a0a0; --gold: #c98a3e; --text: #3a2b22; --border: #e7dbc9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: var(--cream); color: var(--text); }
+  a { text-decoration: none; color: inherit; }
+
+  header { background: var(--brown); color: white; }
+  .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+  .logo { font-size: 24px; font-weight: bold; }
+  .logo span { color: var(--pink); }
+
+  main {
+    max-width: 950px; margin: 0 auto; padding: 40px 24px 80px;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px;
+  }
+  @media (max-width: 750px) { main { grid-template-columns: 1fr; } }
+
+  h1 { color: var(--brown); margin-bottom: 24px; font-size: 26px; }
+  h2 { color: var(--brown); margin-bottom: 16px; font-size: 20px; }
+
+  form label { display: block; font-size: 14px; margin-bottom: 6px; margin-top: 14px; font-weight: bold; }
+  form input {
+    width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit;
+  }
+
+  .payment-options { margin-top: 16px; }
+  .payment-option { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+
+  .btn {
+    width: 100%; background: var(--brown); color: white; border: none; padding: 15px;
+    border-radius: 30px; font-size: 16px; cursor: pointer; margin-top: 24px; font-family: inherit;
+  }
+  .btn:hover { background: #3a2114; }
+  .btn:disabled { background: #999; cursor: not-allowed; }
+
+  .alert { display: none; margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
+  .alert-error { background: #fbe4e4; color: #a12f2f; display: block; }
+
+  #order-summary { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 24px; align-self: start; }
+  .summary-item { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; }
+  .summary-row { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-weight: bold; font-size: 17px; }
+  .note { font-size: 12px; color: #888; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Cold Pressed<span> Oil</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Shop</a>
+      <a href="orders.html" id="nav-orders-link" style="display:none;">Orders</a>
+      <span id="nav-greeting" style="display:none;"></span>
+      <a href="admin.html" id="nav-admin-link" style="display:none;">Admin</a>
+      <a href="#" id="nav-logout-btn" style="display:none;">Logout</a>
+      <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+      <a href="login.html" id="nav-login-link">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div>
+    <h1>Checkout</h1>
+    <form id="checkout-form">
+      <h2>Shipping Details</h2>
+      <label for="full-name">Full name</label>
+      <input type="text" id="full-name" disabled>
+
+      <label for="address">Street address</label>
+      <input type="text" id="address" required placeholder="123 Baker Street">
+
+      <label for="city">City</label>
+      <input type="text" id="city" required placeholder="Springfield">
+
+      <label for="zip">ZIP / Postal code</label>
+      <input type="text" id="zip" required placeholder="12345">
+
+      <label for="phone">Contact phone</label>
+      <input type="tel" id="phone" required placeholder="(555) 123-4567">
+
+      <h2 style="margin-top:26px;">Payment Method</h2>
+      <div class="payment-options">
+        <div class="payment-option">
+          <input type="radio" name="payment" id="pay-cod" value="COD" checked>
+          <label for="pay-cod" style="margin:0;">Cash on Delivery</label>
+        </div>
+        <div class="payment-option">
+          <input type="radio" name="payment" id="pay-card" value="CARD">
+          <label for="pay-card" style="margin:0;">Credit / Debit Card</label>
+        </div>
+        <div class="payment-option">
+          <input type="radio" name="payment" id="pay-upi" value="UPI">
+          <label for="pay-upi" style="margin:0;">UPI</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="place-order-btn">Place Order</button>
+      <div class="alert" id="checkout-msg"></div>
+    </form>
+  </div>
+
+  <div id="order-summary">
+    <h2>Order Summary</h2>
+    <div id="summary-items"><p>Loading...</p></div>
+    <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">₹0.00</span></div>
+    <p class="note">Final total (with shipping &amp; tax) is confirmed on your order confirmation.</p>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

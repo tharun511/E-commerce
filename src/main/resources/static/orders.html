@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | Cold Pressed Oil</title>
+<style>
+  :root { --brown: #4a2c1d; --cream: #fdf6ec; --pink: #e8a0a0; --gold: #c98a3e; --text: #3a2b22; --border: #e7dbc9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: var(--cream); color: var(--text); }
+  a { text-decoration: none; color: inherit; }
+
+  header { background: var(--brown); color: white; }
+  .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; }
+  .logo { font-size: 24px; font-weight: bold; }
+  .logo span { color: var(--pink); }
+  nav.main-nav { display: flex; gap: 20px; align-items: center; }
+  nav.main-nav a { color: white; font-size: 15px; opacity: 0.9; }
+
+  main { max-width: 800px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { color: var(--brown); margin-bottom: 24px; }
+
+  #success-banner {
+    display: none; background: #e4f7e9; color: #226b3a; padding: 14px 18px;
+    border-radius: 10px; margin-bottom: 24px; font-size: 15px;
+  }
+
+  .order-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .order-date { color: #888; font-size: 13px; margin-left: 10px; }
+  .status-badge { padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: bold; text-transform: uppercase; }
+  .status-pending { background: #fdf1d6; color: #a3720b; }
+  .status-confirmed { background: #dff0ff; color: #1c5fa8; }
+  .status-packed { background: #eee0ff; color: #6a3ac9; }
+  .status-shipped { background: #d6f5f0; color: #147a6a; }
+  .status-delivered { background: #e0f7d6; color: #2f8b1d; }
+  .status-cancelled { background: #fbe0e0; color: #a3271e; }
+  .order-items { list-style: none; font-size: 14px; color: #555; margin-bottom: 12px; padding-left: 4px; }
+  .order-items li { padding: 3px 0; }
+  .order-footer { display: flex; justify-content: space-between; align-items: center; font-size: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+  footer { background: var(--brown); color: white; text-align: center; padding: 30px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Cold Pressed<span> Oil</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Shop</a>
+      <a href="orders.html" id="nav-orders-link" style="display:none;">Orders</a>
+      <span id="nav-greeting" style="display:none;"></span>
+      <a href="admin.html" id="nav-admin-link" style="display:none;">Admin</a>
+      <a href="#" id="nav-logout-btn" style="display:none;">Logout</a>
+      <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+      <a href="login.html" id="nav-login-link">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>My Orders</h1>
+  <div id="success-banner"></div>
+  <div id="orders-list"><p>Loading your orders...</p></div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Cold Pressed Oil. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

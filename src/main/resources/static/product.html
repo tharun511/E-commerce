@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product | Cold Pressed Oil</title>
+<style>
+  :root {
+    --brown: #4a2c1d; --cream: #fdf6ec; --pink: #e8a0a0; --gold: #c98a3e;
+    --text: #3a2b22; --border: #e7dbc9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: var(--cream); color: var(--text); }
+  a { text-decoration: none; color: inherit; }
+
+  header { background: var(--brown); color: white; position: sticky; top: 0; z-index: 50; }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; padding: 14px 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .logo { font-size: 26px; font-weight: bold; }
+  .logo span { color: var(--pink); }
+  nav.main-nav { display: flex; gap: 20px; align-items: center; }
+  nav.main-nav a { font-size: 15px; opacity: 0.9; }
+  .cart-link { position: relative; }
+  #cart-count {
+    display: none; position: absolute; top: -8px; right: -14px; background: var(--pink);
+    color: var(--brown); font-size: 11px; font-weight: bold; border-radius: 50%; padding: 2px 6px;
+  }
+
+  .breadcrumb { max-width: 1100px; margin: 20px auto 0; padding: 0 24px; font-size: 14px; color: #886; }
+
+  .product-wrap {
+    max-width: 1100px; margin: 0 auto; padding: 30px 24px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+  }
+  @media (max-width: 800px) { .product-wrap { grid-template-columns: 1fr; } }
+
+  #product-image {
+    height: 420px; border-radius: 16px; background-color: #f0e2cc;
+    background-size: cover; background-position: center;
+  }
+
+  #product-name { font-size: 32px; margin-bottom: 10px; color: var(--brown); }
+  #product-stars { color: var(--gold); margin-bottom: 14px; }
+  #product-price { font-size: 26px; margin-bottom: 16px; }
+  .price-sale { color: #c0392b; font-weight: bold; margin-right: 8px; }
+  .price-was { text-decoration: line-through; color: #999; font-size: 18px; }
+  #product-description { margin-bottom: 16px; line-height: 1.7; }
+  #product-stock { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+  .qty-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .qty-row button {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+    background: white; font-size: 18px; cursor: pointer;
+  }
+  #qty-input {
+    width: 50px; text-align: center; padding: 8px; border: 1px solid var(--border); border-radius: 6px;
+  }
+  .btn {
+    background: var(--gold); color: white; border: none; padding: 14px 30px;
+    border-radius: 30px; font-size: 16px; cursor: pointer; font-family: inherit;
+  }
+  .btn:disabled { background: #ccc; cursor: not-allowed; }
+  .btn:hover:not(:disabled) { background: #a86f2c; }
+
+  .alert { display: none; margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
+  .alert-success { background: #e4f7e9; color: #226b3a; display: block; }
+  .alert-error { background: #fbe4e4; color: #a12f2f; display: block; }
+
+  /* Reviews */
+  .reviews-section { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+  .reviews-section h2 { color: var(--brown); margin-bottom: 20px; }
+  .review {
+    background: white; border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .review-stars { color: var(--gold); margin-bottom: 6px; }
+  .review-author { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+  .review-comment { font-size: 14px; color: #555; }
+
+  .review-form { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-top: 24px; }
+  .review-form select, .review-form textarea {
+    width: 100%; padding: 10px; margin: 8px 0 14px; border: 1px solid var(--border); border-radius: 8px;
+    font-family: inherit;
+  }
+  .review-form textarea { min-height: 80px; }
+
+  footer { background: var(--brown); color: white; text-align: center; padding: 30px; font-size: 14px; }
+  footer a { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">Cold Pressed<span> Oil</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Shop</a>
+      <a href="orders.html" id="nav-orders-link" style="display:none;">Orders</a>
+      <span id="nav-greeting" style="display:none;"></span>
+      <a href="admin.html" id="nav-admin-link" style="display:none;">Admin</a>
+      <a href="#" id="nav-logout-btn" style="display:none;">Logout</a>
+      <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+      <a href="login.html" id="nav-login-link">Login</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Shop</a> / Product</div>
+
+<div class="product-wrap" id="product-detail">
+  <div id="product-image"></div>
+  <div>
+    <h1 id="product-name">Loading...</h1>
+    <div id="product-stars"></div>
+    <div id="product-price"></div>
+    <p id="product-description"></p>
+    <p id="product-stock"></p>
+    <div class="qty-row">
+      <button id="qty-minus" type="button">-</button>
+      <input type="number" id="qty-input" value="1" min="1">
+      <button id="qty-plus" type="button">+</button>
+    </div>
+    <button class="btn" id="add-to-cart-btn">Add to cart</button>
+    <div class="alert" id="cart-msg"></div>
+  </div>
+</div>
+
+<section class="reviews-section">
+  <h2>Customer Reviews</h2>
+  <div id="review-list"><p>Loading reviews...</p></div>
+
+  <form class="review-form" id="review-form">
+    <h3>Write a review</h3>
+    <label for="review-rating">Rating</label>
+    <select id="review-rating" required>
+      <option value="5">5 - Excellent</option>
+      <option value="4">4 - Good</option>
+      <option value="3">3 - Average</option>
+      <option value="2">2 - Poor</option>
+      <option value="1">1 - Bad</option>
+    </select>
+    <label for="review-comment">Comment</label>
+    <textarea id="review-comment" placeholder="What did you think?"></textarea>
+    <button class="btn" type="submit">Submit review</button>
+    <div class="alert" id="review-msg"></div>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2026 Cold Pressed Oil. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
